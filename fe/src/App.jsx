@@ -4,6 +4,7 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 import axios from 'axios'
+const API = import.meta.env.VITE_API_URL
 
 function App() {
   const [users,setUSers]=useState([])
@@ -11,7 +12,7 @@ function App() {
   const [email,setEmail]=useState("")
 
   const addUsers=async()=>{
-    const resp=await axios("http://localhost:3000/users",{
+    const resp=await axios(`${API}users`,{
       method:"POST",
       data:{
         name,email
@@ -23,7 +24,7 @@ function App() {
   }
   const getUsers=async()=>{
 
-    const resp=await axios("http://localhost:3000/users",{
+    const resp=await axios(`${API}users`,{
       method:"GET",
       headers: {
         'Content-Type': 'application/json'
